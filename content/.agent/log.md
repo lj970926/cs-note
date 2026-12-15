@@ -533,3 +533,7 @@ created: 2026-08-11
 ## [2026-11-19] ingest | Agent 上下文工程：Anthropic 阅读笔记
 
 - 根据 Anthropic 原文新建 [[AI-agent/Agent 上下文工程：Anthropic 阅读笔记]]，整理上下文选择、按需检索和三种长任务策略，补充仓库迁移示例，并更新文章收藏与索引。
+
+## [2026-12-11] update | Linear Attention
+
+- 在 [[MLSys/算子/Linear Attention#5.1 补丁一：Delta Rule（增量更新）]] 补充为什么让 $Sk$ 接近 $v$，用端口更新示例串起残差写入与后续查询，并同步更新索引。

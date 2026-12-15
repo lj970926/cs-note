@@ -8,7 +8,7 @@ tags:
   - gated-deltanet
   - architecture
 created: 2026-08-06
-updated: 2026-08-06
+updated: 2026-12-11
 source: 基于 Qwen3-Next / Qwen3.5 技术资料整理
 ---
 
@@ -225,6 +225,21 @@ $$S_t = S_{t-1}(I - \beta_t k_t k_t^\top) + \beta_t v_t k_t^\top$$
 - 第二项 $\beta_t v_t k_t^\top$ 是"写入"：把新的 $v_t$ 写到 $k_t$ 方向。
 
 这让 $S$ 能像字典一样"更新同一个 key 对应的 value"，而不是无限叠加。
+
+#### 为什么希望 $Sk$ 接近 $v$？
+
+**$k$ 是以后找回这条信息的线索，$v$ 是沿着这个线索希望读出的内容。** 普通注意力保留历史的 $(k_i,v_i)$。当后续 query $q$ 主要匹配某个 $k_i$ 时，读出就接近对应的 $v_i$。GDN 把历史压缩进状态矩阵 $S$，核心读出是 $Sq$。因此，写入 $(k,v)$ 时先让 $Sk$ 接近 $v$，后续沿相近方向查询就能读到相近的内容。当 $q=k$ 时，$Sq$ 就等于 $Sk$。
+
+可以把 $k$ 想成「服务 A 的当前端口」这条线索。先前的端口是 8080，现在要更新到 9090。$Sk$ 是用当前线索试读的结果，$v-Sk$ 是试读结果到目标值的差。用这个差来更新，就能把同一方向的读出推向新值。
+
+记 $\bar S=\alpha_t S_{t-1}$ 为衰减后、写入前的状态，省略 $k_t,v_t,\beta_t$ 的下标。对单位长度的 $k$，写入再读回有
+
+$$
+S_t=\bar S+\beta(v-\bar S k)k^\top,\qquad
+S_t k=(1-\beta)\bar S k+\beta v.
+$$
+
+$\beta$ 决定这次向目标值靠近多少。它取 $1$ 时，同一个 $k$ 会读回 $v$。对其他查询方向 $q$，本次写入的影响还会乘上 $k^\top q$，所以正交方向的读出不受这次写入影响。Qwen3-Next 的递推代码先衰减状态，再算旧读出 `kv_mem`，最后用 `delta = (v_t - kv_mem) * beta_t` 更新。 [Gated DeltaNet 论文 §3.1](https://arxiv.org/html/2412.06464v3#S3.SS1) · [Qwen3-Next 递推实现](https://github.com/huggingface/transformers/blob/main/src/transformers/models/qwen3_next/modeling_qwen3_next.py#L3145-L3166)
 
 > [!note] 工程细节：DPLR
 > 公式里用到了 DPLR（Diagonal-Plus-Low-Rank）分解，和 S4 模型里的技巧相同，用来降低存储/运算成本。
