@@ -537,3 +537,11 @@ created: 2026-08-11
 ## [2026-12-11] update | Linear Attention
 
 - 在 [[MLSys/算子/Linear Attention#5.1 补丁一：Delta Rule（增量更新）]] 补充为什么让 $Sk$ 接近 $v$，用端口更新示例串起残差写入与后续查询，并同步更新索引。
+
+## [2026-12-27] note | CUDA IPC 与 cudaIpcGetMemHandle
+
+- 新建 [[MLSys/CUDA IPC 与 cudaIpcGetMemHandle]]，跟读 NVSHMEM-Tutorial 的缓冲区布局、句柄交换和节点内发送流程，关联 [[UVA、UVM 与 GPUDirect RDMA]]，同步更新目录。
+
+## [2026-12-27] update | CUDA IPC 与 cudaIpcGetMemHandle
+
+- 在 [[MLSys/CUDA IPC 与 cudaIpcGetMemHandle]] 补充 `cudaIpcOpenMemHandle` 的参数和跨进程地址映射示例，说明 P2P 访问方向、barrier 信号区偏移与关闭映射的配对规则。
