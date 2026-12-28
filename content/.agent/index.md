@@ -26,6 +26,7 @@ created: 2026-08-11
 - [[MLSys/CUDA IPC 与 cudaIpcGetMemHandle|CUDA IPC]] —— 跟读 NVSHMEM-Tutorial 的句柄导出与交换，详解 cudaIpcOpenMemHandle 的二级指针、P2P 访问、信号区偏移和映射释放
 - [[MLSys/IBGDA|IBGDA]] —— IB GPU Direct Async：GPU 直接发起 RDMA 通信
 - [[MLSys/UVA、UVM 与 GPUDirect RDMA|UVA / UVM / GDR]] —— 统一编址、统一内存管理与网卡直访 GPU 显存的职责边界，以及页表/VMM 底层机制
+- [[MLSys/PCIe BAR：CPU 和 RDMA 网卡如何访问 GPU 显存|PCIe BAR 与显存映射]] —— 追踪同一整数的 CPU 和网卡访问路径，拆解 BAR1 页表、用户态 mmap、两种 MR 注册方式及 mlx5 的 WQE 和 Doorbell
 - [[MLSys/通信时间的组成与 α-β 模型|通信时间与 α-β 模型]] —— 传输时延 vs 传播时延、α-β 模型、NCCL algbw/busbw、DeepEP 两类 kernel 的分工
 - [[MLSys/Rendezvous 协议：数据传输与分布式会合|Rendezvous 协议]] —— MPI / UCX 的先协调后传输、与 Eager 的取舍，以及 PyTorch / torchrun 启动会合的含义
 - [[MLSys/DeepEP normal dispatch 各 rank 不同 token 数|DeepEP normal dispatch 变长]] —— normal kernel 支持各 rank 不同 token 数，等长只是 CUDA Graph 约束

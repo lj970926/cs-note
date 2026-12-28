@@ -545,3 +545,7 @@ created: 2026-08-11
 ## [2026-12-27] update | CUDA IPC 与 cudaIpcGetMemHandle
 
 - 在 [[MLSys/CUDA IPC 与 cudaIpcGetMemHandle]] 补充 `cudaIpcOpenMemHandle` 的参数和跨进程地址映射示例，说明 P2P 访问方向、barrier 信号区偏移与关闭映射的配对规则。
+
+## [2026-12-28] note | PCIe BAR：CPU 和 RDMA 网卡如何访问 GPU 显存
+
+- 新建 [[MLSys/PCIe BAR：CPU 和 RDMA 网卡如何访问 GPU 显存]]，用地址计算和用户态示例说明 BAR1 映射，区分 nvidia-peermem 与 DMA-BUF 注册路径，跟读 mlx5 从提交 SEND 到读取显存的过程，并更新索引。
